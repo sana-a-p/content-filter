@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Content Safety Filter",
+  "version": "1.0",
+  "description": "Text-based content filtering using MFusTSVD architecture",
+  "permissions": ["activeTab", "tabs"],
+  "host_permissions": [
+    "https://www.youtube.com/*",
+    "http://127.0.0.1:8000/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  }
+}
