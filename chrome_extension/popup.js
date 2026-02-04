@@ -5,9 +5,10 @@ button.addEventListener("click", () => {
   result.innerText = "Analyzing...";
 
   chrome.runtime.sendMessage("ANALYZE", (response) => {
+
+    // Safety check
     if (chrome.runtime.lastError) {
-      result.innerText = "Error communicating with background";
-      console.error(chrome.runtime.lastError);
+      result.innerText = "Error: Cannot reach background service";
       return;
     }
 
@@ -16,12 +17,20 @@ button.addEventListener("click", () => {
       return;
     }
 
-    if (response.error) {
-      result.innerText = "Error: " + response.error;
+    // 🔹 THIS IS WHERE YOUR CODE GOES
+    if (response.status === "OK") {
+      if (response.label === "SAFE") {
+        result.innerText = "✅ Content is SAFE";
+      } else {
+        result.innerText =
+          "⚠ Unsafe Content Detected (" + response.label + ")\n\n" +
+          "Masked Caption Preview:\n" +
+          response.masked_preview;
+      }
     } else if (response.status === "NO_CAPTIONS") {
       result.innerText = "No captions available for this video";
-    } else {
-      result.innerText = "Content Category: " + response.label;
+    } else if (response.error) {
+      result.innerText = "Error: " + response.error;
     }
   });
 });
