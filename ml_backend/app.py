@@ -19,3 +19,4 @@ def analyze_video(video_id: str):
         "status": "OK",
         "label": label
     }
+    
